@@ -6,7 +6,7 @@ For example, circle a button and say “move this here” as you draw an arrow. 
 
 **Prototype 0.17** · macOS 15+ · iPadOS 18+ · [Source-available license](#license)
 
-![AnyScribble in Practice with different pen widths over the card design](Notes/ZoomedWidths.png)
+![An arrow and a highlight on the card design in Practice mode](Notes/PracticeInk.png)
 
 ## Try it in the simulator
 
