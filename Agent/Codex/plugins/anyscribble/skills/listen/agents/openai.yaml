@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnyScribble"
+  short_description: "Match spoken requests to timed Pencil marks"
+  default_prompt: "Use $anyscribble:listen to interpret this take from its audio and timed marks."

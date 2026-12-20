@@ -1,0 +1,37 @@
+build/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+*.mov
+*.jsonl
+*.xcresult/
+pair.pending
+__pycache__/
+.venv/
+
+# Local signing, exports, recordings and agent data
+/Local.xcconfig
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.xcarchive/
+*.ipa
+*.zip
+*.wav
+*.m4a
+*.mp4
+Recordings/
+Takes/
+DerivedData/
+*.pyc
+
+# Separate pen experiments and unreviewed session material stay local.
+/Hardware/
+/Research/
+/Notes/*
+!/Notes/StrokeSizes.png
+!/Notes/ZoomedWidths.png
+!/Notes/Skydive Test.html

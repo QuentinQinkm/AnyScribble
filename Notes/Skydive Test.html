@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnyScribble • Visual reference check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#141f2a;background:#f6f6f1;font:clamp(16px,1.3vw,32px) -apple-system,system-ui,sans-serif}
+main{width:min(88vw,185vh);margin:6vh auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding-bottom:1em;border-bottom:1px solid #c2c6c3}b{letter-spacing:-.04em}small{color:#47515b;font-size:.8em}
+h1{font-weight:550;letter-spacing:-.045em;font-size:clamp(26px,3.3vw,7vh);margin:4vh 0 2vh}
+p{margin:0;line-height:1.4}section{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25em;margin:5vh 0}
+button{font:inherit;cursor:pointer;background:transparent;border:1px solid #c4c9c7;border-radius:2em;color:inherit;padding:.5em 1em}
+section button{background:#fff;min-height:18vh;display:flex;align-items:center;justify-content:center;gap:.4em;font-size:1.35em;border-radius:.6em;box-shadow:0 3px 5px #00000006}
+section button:before{content:"";width:.68em;height:.68em;background:var(--c);border-radius:50%}
+section button[data-on=true]{background:#182233;color:white}button:focus-visible{outline:3px solid #4053ed;outline-offset:3px}
+#reset{background:#243edb;color:white;border-color:transparent}#result{font-variant-numeric:tabular-nums}
+@media(max-width:700px){section{grid-template-columns:repeat(2,1fr)}section button{min-height:12vh}footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><b>AnyScribble</b><small>Visual reference check &nbsp; / &nbsp; Local only</small></header>
+<h1>Can the agent follow your Pencil?</h1>
+<p>Choose a tile silently. Circle it on the iPad, then say “Click the tile I circled.”</p>
+<section id="tiles" aria-label="Test tiles"></section>
+<footer>
+<p id="result" role="status">No tiles clicked</p>
+<nav><button id="reset">Reset tiles</button></nav>
+</footer>
+</main>
+<script>
+const names = ['Cedar','Birch','Aspen','Maple','Oak','Pine','Willow','Elm'];
+const picks = [];
+for (const name of names) {
+ const tile = document.createElement('button');
+ tile.textContent = name;
+ tile.style.setProperty('--c', '#5470df');
+ tile.onclick = () => {
+  tile.dataset.on = true;
+  picks.push(name);
+  document.querySelector('#result').textContent = picks.join(' → ');
+ };
+ document.querySelector('#tiles').append(tile);
+}
+document.querySelector('#reset').onclick = () => {
+ document.querySelectorAll('section button').forEach(tile => delete tile.dataset.on);
+ document.querySelector('#result').textContent = 'No tiles clicked';
+ picks.length = 0;
+};
+</script>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "anyscribble-local",
+  "interface": {"displayName": "AnyScribble"},
+  "plugins": [{
+    "name": "anyscribble",
+    "source": {"source": "local", "path": "./plugins/anyscribble"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

@@ -1,0 +1,3 @@
+// Override either setting in Local.xcconfig next to this file.
+ANYSCRIBBLE_BUNDLE_PREFIX = com.quentinqin.anyscribble
+#include? "Local.xcconfig"

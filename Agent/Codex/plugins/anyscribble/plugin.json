@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "anyscribble",
+  "version": "1.0.0",
+  "description": "Listen to an AnyScribble recording and follow its timed Pencil marks in the current Codex chat.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AnyScribble",
+        "shortDescription": "Understand voice and Pencil marks together",
+        "longDescription": "Use Send All from your iPad. Codex listens to the original WAV and checks the matching scribbles in your linked conversation.",
+        "developerName": "AnyScribble",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "defaultPrompt": ["Interpret the AnyScribble recording I selected using the original audio and timed marks."],
+        "brandColor": "#0E897B"
+      }
+    }
+  }
+}

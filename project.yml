@@ -1,0 +1,69 @@
+name: AnyScribble
+options:
+  deploymentTarget:
+    macOS: '15.0'
+    iOS: '18.0'
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+settings:
+  SWIFT_VERSION: '5.0'
+  MARKETING_VERSION: '0.17.0'
+  CURRENT_PROJECT_VERSION: 17
+  CODE_SIGN_STYLE: Automatic
+  GENERATE_INFOPLIST_FILE: YES
+  INFOPLIST_KEY_NSLocalNetworkUsageDescription: Pair this iPad and Mac to share the display and return Pencil strokes locally.
+targets:
+  AnyScribbleMac:
+    type: application
+    platform: macOS
+    sources: [Mac, Shared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(ANYSCRIBBLE_BUNDLE_PREFIX).mac
+      SWIFT_OBJC_BRIDGING_HEADER: Mac/VirtualScreen.h
+      INFOPLIST_KEY_NSMainStoryboardFile: ''
+      INFOPLIST_KEY_NSScreenCaptureUsageDescription: Show the main display on your paired iPad while you share it.
+    info:
+      path: Mac/Info.plist
+      properties:
+        NSBonjourServices: [_anyscribble._tcp]
+        NSLocalNetworkUsageDescription: Pair your iPad and stream the main display locally.
+  AnyScribble:
+    type: application
+    platform: iOS
+    sources: [Pad, Shared]
+    settings:
+      TARGETED_DEVICE_FAMILY: 2
+      PRODUCT_BUNDLE_IDENTIFIER: $(ANYSCRIBBLE_BUNDLE_PREFIX).pad
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    info:
+      path: Pad/Info.plist
+      properties:
+        NSBonjourServices: [_anyscribble._tcp]
+        NSLocalNetworkUsageDescription: Connect to the Mac to receive the display and send Pencil strokes.
+        NSMicrophoneUsageDescription: Record your voice alongside your canvas and timed Pencil strokes when you tap Record.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
+  AnyScribbleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(ANYSCRIBBLE_BUNDLE_PREFIX).uitests
+      TEST_TARGET_NAME: AnyScribble
+      TARGETED_DEVICE_FAMILY: 2
+    dependencies:
+      - target: AnyScribble
+schemes:
+  AnyScribble:
+    build:
+      targets:
+        AnyScribble: all
+    test:
+      targets: [AnyScribbleUITests]
+  AnyScribbleMac:
+    build:
+      targets:
+        AnyScribbleMac: all
