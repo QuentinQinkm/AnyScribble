@@ -1,10 +1,12 @@
 # AnyScribble
 
-Draw over your Mac screen with Apple Pencil while you explain a change. Record the screen, your voice, and the timing of each stroke. Keep the take locally or send it to a Codex chat.
+**An experiment in giving instructions with your voice and Apple Pencil.** Draw over your Mac screen from an iPad while you explain a change. AnyScribble records the screen, your voice, and the timing of each stroke. Keep the recording locally or send it to a Codex chat.
 
 For example, circle a button and say “move this here” as you draw an arrow. The recording preserves which button you meant, even if you erase the arrow before you finish speaking.
 
-**Prototype 0.17** · macOS 15+ · iPadOS 18+ · [Source-available license](#license)
+**Mac + iPad only for now.** I built this around the hardware I have. The Mac hosts the live session and the iPad is the drawing surface. You can also try Practice on the iPad alone. This is an early prototype, so expect rough edges.
+
+**0.17** · macOS 15+ · iPadOS 18+ · [Windows and Android ports](#can-i-port-this-to-windows-or-android) · [Source-available license](#license)
 
 ![An arrow and a highlight on the card design in Practice mode](Notes/PracticeInk.png)
 
@@ -64,7 +66,13 @@ Try saying “Describe the change I marked. Don’t edit any files.” Tap **Sen
 | No ink on the iPad | Use **Lecture** and a supported Apple Pencil. Finger gestures move the view. |
 | Extension unavailable | Use **Mirror**. The experimental extended desktop relies on a private macOS API. |
 
-[Full guide and recording format](GUIDE.md) · [Build and test notes](CONTRIBUTING.md) · [Before publication](RELEASE.md)
+[Full guide and recording format](GUIDE.md) · [Build and test notes](CONTRIBUTING.md) · [Experiments and limitations](RELEASE.md)
+
+## Can I port this to Windows or Android?
+
+Yes. A Windows host paired with an iPad, or an Android client paired with a Mac, would be interesting experiments. Neither is included here. You’re welcome to maintain a port in your own repository.
+
+If you reuse AnyScribble code, the [license](LICENSE) still applies to that code on any platform. You can share a free, noncommercial port if you include the license, keep the notices, and identify your changes. Selling a port that incorporates AnyScribble requires separate written permission. If you build your own implementation from scratch using only the idea, this license doesn’t govern your independent code.
 
 ## License
 
